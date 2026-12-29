@@ -1,34 +1,36 @@
-<div align="center">
+# Óptica del arcoíris
 
-# 🌈 Óptica del arcoíris
+Simulación interactiva de la formación del arcoíris mediante óptica geométrica, desde la trayectoria de un rayo en una gota de agua hasta los arcos primario y secundario en el cielo.
 
-De un rayo de luz en una gota de agua al arcoíris en el cielo.
+**Demostración:** [bryannsss140101.github.io/optical-rainbow](https://bryannsss140101.github.io/optical-rainbow/)
 
-### [▶ Abrir la simulación](https://bryannsss140101.github.io/optical-rainbow/)
+![Arcos primario y secundario, separados por la banda oscura de Alejandro](docs/cielo.png)
 
-<a href="https://bryannsss140101.github.io/optical-rainbow/"><img src="docs/cielo.png" width="620" alt="Arcoíris primario y secundario, con la banda oscura de Alejandro entre ambos"></a>
+## Contenido
 
-<img src="docs/rayo.png" width="305" alt="Un rayo con sus ángulos dentro de la gota"> <img src="docs/dispersion.png" width="305" alt="Rayos rojo, verde y azul separados por la gota">
+| Sección | Descripción |
+| --- | --- |
+| Rayo en una gota | Refracción, reflexiones internas y ángulo de desviación |
+| Dispersión | Separación de los colores e intensidad según el ángulo de observación |
+| Arcoíris en el cielo | Arcos primario y secundario según la altura del Sol |
 
-</div>
+| Rayo en una gota | Dispersión |
+| --- | --- |
+| ![Rayo con sus ángulos dentro de la gota](docs/rayo.png) | ![Rayos rojo, verde y azul separados por la gota](docs/dispersion.png) |
 
-## Las tres partes
+## Modelo físico
 
-1. **Un rayo:** cómo se refracta y se refleja dentro de la gota.
-2. **Dispersión:** por qué se separan los colores.
-3. **El cielo:** los dos arcos, la banda oscura y la lluvia.
+Cada rayo se calcula con la ley de Snell en una gota esférica. El índice de refracción del agua sigue la ecuación de Cauchy, *n*(λ) = *A* + *B*/λ². El modelo no considera interferencia, polarización ni pérdidas de Fresnel.
 
-## Ejecutar en local
+## Uso local
+
+Requiere Node.js 22 o posterior.
 
 ```bash
-npm start   # abre un servidor local
-npm test    # comprueba la física
+npm start   # inicia un servidor local
+npm test    # ejecuta las pruebas del modelo
 ```
 
-Hecho con JavaScript y Canvas, sin dependencias.
+## Licencia
 
-<div align="center">
-
-[MIT](LICENSE) © 2026 Bryan Ninamango Arroyo
-
-</div>
+Distribuido bajo la licencia [MIT](LICENSE). © 2026 Bryan Ninamango Arroyo.
