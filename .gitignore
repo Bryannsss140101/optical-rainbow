@@ -1,0 +1,24 @@
+# Dependencias y cobertura
+node_modules/
+coverage/
+
+# Registros
+*.log
+
+# Variables de entorno
+.env
+.env.*
+!.env.example
+
+# Editores y herramientas locales
+.vscode/
+.idea/
+.claude/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Código antiguo que ya no usa la página (solo local)
+borradores/
