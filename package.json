@@ -1,0 +1,16 @@
+{
+  "name": "optical-rainbow",
+  "version": "1.0.0",
+  "description": "Simulación interactiva de la óptica del arcoíris: rayos en una gota, dispersión y arcos en el cielo.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "author": "Bryan Ninamango Arroyo",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "npx --yes serve .",
+    "test": "node --test"
+  }
+}
