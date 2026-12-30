@@ -110,7 +110,7 @@ export class Lluvia {
 
         const iluminadas = [];   // [x, y, color]
         if (verGotas) {
-            ctx.strokeStyle = "rgba(150,170,210,0.28)";
+            ctx.strokeStyle = "rgba(255, 255, 255, 0.2)";
             ctx.lineWidth = 1;
             ctx.beginPath();
         }
@@ -150,9 +150,9 @@ export class Lluvia {
         }
 
         // suelo
-        ctx.fillStyle = "#141c33";
+        ctx.fillStyle = "#1c1c1c";
         ctx.fillRect(0, horizon, W, H - horizon);
-        ctx.strokeStyle = "#445";
+        ctx.strokeStyle = "#a0a09b";
         ctx.lineWidth = 1;
         ctx.beginPath();
         ctx.moveTo(0, horizon);
@@ -161,15 +161,15 @@ export class Lluvia {
 
         // punto antisolar, si cae dentro del canvas
         if (cy < H) {
-            ctx.strokeStyle = "#8693b0";
+            ctx.strokeStyle = "#a0a09b";
             ctx.beginPath();
             ctx.moveTo(cx - 6, cy); ctx.lineTo(cx + 6, cy);
             ctx.moveTo(cx, cy - 6); ctx.lineTo(cx, cy + 6);
             ctx.stroke();
-            ctx.fillStyle = "#8693b0";
+            ctx.fillStyle = "#a0a09b";
             ctx.font = FUENTE_ROTULO;
             ctx.textAlign = "left";
-            ctx.fillText("punto antisolar", cx + 10, Math.min(cy + 4, H - 6));
+            ctx.fillText("antisolar point", cx + 10, Math.min(cy + 4, H - 6));
         }
     }
 }

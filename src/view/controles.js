@@ -1,7 +1,11 @@
 // Navegación, sliders y checkboxes. Escribe en `state` y avisa con onChange().
 import { criticalB } from "../model/optic.js";
 
-const IMAN = 0.01; // distancia (en b/R) a la que el slider se pega a b*
+// Distancia (en b/R) a la que el slider se pega a b*. Debe ser menor que el paso del teclado
+// (1 % del recorrido, 0.00999): si no, las flechas no podrían salir de b*.
+const IMAN = 0.005;
+export const pegar = (b, bc) => (Math.abs(b - bc) < IMAN ? bc : b);
+
 const $ = (id) => document.getElementById(id);
 
 export function initControls(state, onChange) {
@@ -29,8 +33,7 @@ export function initControls(state, onChange) {
 
     // Imán: si b queda cerca de b*, el slider se pega exactamente a b*
     $("b").addEventListener("input", () => {
-        const bc = criticalB(state.n, +$("k").value);
-        if (Math.abs(+$("b").value - bc) < IMAN) $("b").value = bc;
+        $("b").value = pegar(+$("b").value, criticalB(state.n, +$("k").value));
         sync();
     });
 

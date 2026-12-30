@@ -1,67 +1,70 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Óptica del arcoíris</title>
-    <link rel="icon" href="data:,">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <title>Optical Rainbow</title>
+    <meta name="description" content="How a rainbow forms, from a ray inside a water drop to the arcs in the sky.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path fill='none' stroke='%23237a4b' stroke-width='6' d='M4 26a12 12 0 0 1 24 0'/><path fill='%2363c08c' d='M11 26a5 5 0 0 1 10 0z'/></svg>">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,500&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="./src/styles.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;700&display=swap">
+    <link rel="stylesheet" href="./src/styles.css?v=2">
 </head>
 
 <body data-parte="1">
     <main>
         <div class="lienzos">
-            <canvas id="gota" data-solo="12" aria-label="Trayectoria de rayos dentro de una gota esférica"></canvas>
-            <canvas id="curvas" data-solo="2" aria-label="Ángulo de observación según el parámetro de impacto"></canvas>
-            <canvas id="perfil" data-solo="2" aria-label="Perfil de intensidad angular por color"></canvas>
-            <canvas id="cielo" data-solo="3"
-                aria-label="El arcoíris en el cielo: arco primario, arco secundario y banda oscura"></canvas>
+            <canvas id="gota" data-solo="12" role="img" aria-label="Path of the light inside a spherical drop"></canvas>
+            <figure data-solo="2">
+                <figcaption>Viewing angle</figcaption>
+                <canvas id="curvas" role="img" aria-label="Viewing angle by impact parameter, for each color"></canvas>
+            </figure>
+            <figure data-solo="2">
+                <figcaption>Light intensity</figcaption>
+                <canvas id="perfil" role="img" aria-label="Light intensity by viewing angle, for each color"></canvas>
+            </figure>
+            <canvas id="cielo" data-solo="3" role="img"
+                aria-label="Primary and secondary rainbow in the sky, with the dark band between them"></canvas>
         </div>
         <section>
+            <h1>Optical Rainbow</h1>
             <nav class="nav">
-                <button type="button" data-ir="1" aria-current="true">Parte 1</button>
-                <button type="button" data-ir="2">Parte 2</button>
-                <button type="button" data-ir="3">Parte 3</button>
+                <button type="button" data-ir="1" aria-current="true">Ray</button>
+                <button type="button" data-ir="2">Colors</button>
+                <button type="button" data-ir="3">Sky</button>
             </nav>
-            <h1 data-solo="1">Rayo en una gota de agua</h1>
-            <h1 data-solo="2">Dispersión en la gota</h1>
-            <h1 data-solo="3">El arcoíris en el cielo</h1>
             <div class="control" data-solo="12">
-                <label for="k"><span>Reflexiones internas <var>k</var></span> <output id="k-val"></output></label>
+                <label for="k"><span>Internal reflections <var>k</var></span> <output id="k-val"></output></label>
                 <input id="k" type="range" min="1" max="5" step="1" value="1">
             </div>
             <div class="control" data-solo="12">
-                <label for="b"><span>Parámetro de impacto <var>b</var>/<var>R</var></span> <output id="b-val"></output></label>
+                <label for="b"><span>Ray height <var>b</var>/<var>R</var></span> <output id="b-val"></output></label>
                 <input id="b" type="range" min="0" max="0.999" step="any" value="0.8">
             </div>
             <div class="control" data-solo="2">
-                <label for="g">Exagerar dispersión <output id="g-val"></output></label>
+                <label for="g">Color separation <output id="g-val"></output></label>
                 <input id="g" type="range" min="1" max="30" step="1" value="8">
             </div>
             <div class="control" data-solo="3">
-                <label for="elev">Altura del Sol <output id="elev-val"></output></label>
+                <label for="elev">Sun height <output id="elev-val"></output></label>
                 <input id="elev" type="range" min="0" max="45" step="1" value="0">
             </div>
             <div class="checks">
-                <label data-solo="1"><input id="ver-angulos" type="checkbox" checked> Mostrar ángulos</label>
-                <label data-solo="12"><input id="ver-normales" type="checkbox" checked> Mostrar normales</label>
-                <label data-solo="12"><input id="ver-critico" type="checkbox"> Mostrar rayo crítico</label>
-                <label data-solo="3"><input id="ver-lluvia" type="checkbox"> Mostrar lluvia</label>
+                <label data-solo="1"><input id="ver-angulos" type="checkbox" checked> Angles</label>
+                <label data-solo="12"><input id="ver-normales" type="checkbox" checked> Normals</label>
+                <label data-solo="12"><input id="ver-critico" type="checkbox"> <span>Rainbow ray <var>b</var>*</span></label>
+                <label data-solo="3"><input id="ver-lluvia" type="checkbox"> Rain</label>
             </div>
             <div class="cauchy" data-solo="2">
                 <p class="coef"><var>A</var> = <span id="cauchy-A"></span> &nbsp; <var>B</var> = <span
                         id="cauchy-B"></span> nm²</p>
                 <ul id="leyenda"></ul>
             </div>
+            <footer><a href="https://github.com/Bryannsss140101/optical-rainbow">View on GitHub</a></footer>
         </section>
     </main>
-    <script type="module" src="./src/main.js"></script>
+    <script type="module" src="./src/main.js?v=2"></script>
 </body>
 
 </html>

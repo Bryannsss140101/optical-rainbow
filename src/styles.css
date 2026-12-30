@@ -1,227 +1,111 @@
-/* Tema oscuro tipo banco óptico: la luz es lo único cálido de la pantalla. */
 :root {
-    color-scheme: dark;
-    --fondo: #080d19;
-    --panel: #0f1628;
-    --tinta: #e9edf7;
-    --tenue: #8693b0;
-    --borde: #232d4a;
-    --rayo: #ffb54a;
-    --critico: #58d2ff;
-    --ang-i: #7fe3a6;
-    --ang-t: #f291d2;
-    --ang-d: #a99bff;
+    color-scheme: light dark;
+    --bg: light-dark(#f6f6f5, #1c1c1c);
+    --line: light-dark(#d6d6d3, #383838);
+    --text: light-dark(#1d1d1b, #e8e8e6);
+    --muted: light-dark(#62625e, #a0a09b);
+    --accent: light-dark(#237a4b, #63c08c);
 
-    --fuente-ui: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
-    --fuente-mat: "STIX Two Text", "Cambria Math", "Times New Roman", serif;
+    /* Colores del lienzo, siempre oscuro para que resalte la luz */
+    --lienzo: #0e0e0e;
+    --tinta: #e8e8e6;
+    --tenue: #a0a09b;
+    --borde: #4a4a4a;
+    --rayo: #ffc65c;
+    --critico: #63c08c;
+    --ang-i: #7fd6e8;
+    --ang-t: #f291b8;
+    --ang-d: #ff9e64;
 }
 
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
     margin: 0;
-    min-height: 100vh;
-    color: var(--tinta);
-    font: 400 1rem/1.5 var(--fuente-ui);
-    background:
-        radial-gradient(60rem 40rem at 30% 20%, #13203f 0%, transparent 60%),
-        var(--fondo);
+    background: var(--bg);
+    color: var(--text);
+    font: 15px/1.5 Consolas, Inconsolata, monospace;
 }
 
 main {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 21rem;
-    gap: 2.5rem;
-    max-width: 64rem;
+    grid-template-columns: minmax(0, 1fr) 280px;
+    gap: 32px;
+    max-width: 1000px;
     margin: 0 auto;
-    padding: 2rem 1.5rem;
+    padding: 24px;
     align-items: start;
 }
 
-/* Símbolos matemáticos: serif cursiva, como en el póster */
-var {
-    font-family: var(--fuente-mat);
-    font-style: italic;
-    font-size: 1.12em;
-}
+h1 { margin: 0 0 16px; font-size: 18px; }
+var { font: italic 1.15em "Times New Roman", serif; }
 
-h1 {
-    margin: 0 0 1.75rem;
-    font: 600 1.6rem/1.15 var(--fuente-mat);
-    letter-spacing: .01em;
-}
-
-/* Lienzos: la gota arriba y, en la Parte 2, los gráficos debajo */
-.lienzos {
-    display: grid;
-    gap: 1rem;
-}
-
-/* Lienzo: puntos de cuadrícula muy tenues */
+.lienzos { display: grid; gap: 16px; }
+#gota { max-height: calc(100dvh - 48px); max-width: calc(100dvh - 48px); margin: 0 auto; }
 canvas {
     display: block;
     width: 100%;
     aspect-ratio: 1;
-    border: 1px solid var(--borde);
-    border-radius: 14px;
-    background:
-        radial-gradient(circle, #1d2744 1px, transparent 1.5px) 0 0 / 28px 28px,
-        #0a1020;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--lienzo);
 }
+#curvas, #perfil, #cielo { aspect-ratio: 8 / 5; }
+figure { margin: 0; }
+figcaption { margin-bottom: 6px; color: var(--muted); }
 
-/* Gráficos de la Parte 2 y cielo de la Parte 3: más anchos que altos */
-#curvas,
-#perfil,
-#cielo {
-    aspect-ratio: 8 / 5;
-}
-
-/* Controles */
-.control {
-    margin-bottom: 1.4rem;
-}
-
-.control label {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    margin-bottom: .4rem;
-    color: var(--tenue);
-    font-size: .95rem;
-}
-
-.control output {
-    color: var(--tinta);
-    font: 500 1.05rem var(--fuente-mat);
-    font-variant-numeric: tabular-nums;
-}
-
-.control output.critico {
-    color: var(--critico);
-}
-
-.control output.critico::after {
-    content: " = b*";
-    font-style: italic;
-}
-
-input[type=range] {
-    width: 100%;
-    accent-color: var(--rayo);
-}
-
-.checks {
-    display: grid;
-    gap: .55rem;
-    margin: 1.6rem 0;
-}
-
-.checks label {
-    display: flex;
-    align-items: center;
-    gap: .6rem;
-    cursor: pointer;
-}
-
-input[type=checkbox] {
-    width: 1.05rem;
-    height: 1.05rem;
-    accent-color: var(--rayo);
-}
-
-:focus-visible {
-    outline: 2px solid var(--critico);
-    outline-offset: 3px;
-}
-
-/* Navegación entre partes */
-.nav {
-    display: flex;
-    gap: 1.25rem;
-    margin-bottom: 1rem;
-}
-
+.nav { display: flex; gap: 8px; margin-bottom: 24px; }
 .nav button {
-    font: inherit;
-    font-size: .95rem;
-    padding: 0 0 .15rem;
+    flex: 1;
+    padding: 8px 4px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
     background: none;
-    border: 0;
-    border-bottom: 1px solid transparent;
-    color: var(--tenue);
+    color: inherit;
+    font: inherit;
     cursor: pointer;
 }
+.nav button:hover { border-color: var(--accent); }
+.nav button[aria-current="true"] { border-color: var(--accent); color: var(--accent); }
 
-.nav button:hover {
-    color: var(--tinta);
-}
+.control { margin-bottom: 16px; }
+.control label { display: flex; justify-content: space-between; }
+.control output { color: var(--muted); }
+.control output.critico { color: var(--accent); }
+.control output.critico::after { content: " = b*"; }
+input { accent-color: var(--accent); }
+input[type=range] { width: 100%; margin: 6px 0 0; }
 
-.nav button[aria-current="true"] {
-    color: var(--tinta);
-    border-bottom-color: var(--rayo);
-}
+.checks { display: grid; gap: 8px; margin: 20px 0; }
+.checks label { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+input[type=checkbox] { width: 16px; height: 16px; margin: 0; }
 
-/* Cada elemento se muestra solo en su parte */
-/* data-solo lista las partes donde se muestra: "1", "2", "3" o varias ("12" = partes 1 y 2) */
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.cauchy { padding-top: 16px; border-top: 1px solid var(--line); }
+.coef { margin: 0 0 8px; color: var(--muted); }
+#leyenda { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+#leyenda li { display: grid; grid-template-columns: 12px 1fr auto; gap: 8px; align-items: center; }
+#leyenda small { color: var(--muted); }
+.muestra { width: 12px; height: 12px; border-radius: 50%; }
+
+footer { margin-top: 24px; }
+a { color: var(--muted); }
+
+/* data-solo lista las partes donde se muestra cada elemento: "1", "2", "3" o varias ("12" = partes 1 y 2) */
 body[data-parte="1"] [data-solo]:not([data-solo*="1"]),
 body[data-parte="2"] [data-solo]:not([data-solo*="2"]),
 body[data-parte="3"] [data-solo]:not([data-solo*="3"]) {
     display: none;
 }
 
-/* Parte 2: Cauchy y leyenda de colores */
-.cauchy {
-    margin-top: 1.75rem;
-    padding-top: 1.25rem;
-    border-top: 1px solid var(--borde);
-}
-
-.cauchy p {
-    margin: 0;
-}
-
-.coef {
-    margin: .25rem 0 1rem;
-    color: var(--tenue);
-    font-family: var(--fuente-mat);
-}
-
-#leyenda {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    gap: .55rem;
-}
-
-#leyenda li {
-    display: grid;
-    grid-template-columns: 1rem 1fr auto;
-    gap: .75rem;
-    align-items: center;
-}
-
-#leyenda small {
-    color: var(--tenue);
-    margin-left: .3rem;
-}
-
-#leyenda .n {
-    font: 500 1.05rem var(--fuente-mat);
-    font-variant-numeric: tabular-nums;
-}
-
-.muestra {
-    width: .85rem;
-    height: .85rem;
-    border-radius: 50%;
-}
-
-@media (max-width: 760px) {
-    main {
-        grid-template-columns: 1fr;
-        gap: 1.5rem;
-    }
+@media (max-width: 700px) {
+    main { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 16px; }
+    /* Los controles van justo debajo de la gota, antes de los gráficos */
+    .lienzos { display: contents; }
+    #gota { max-width: 100%; }
+    figure { order: 1; }
+    h1 { display: none; }
+    .nav { margin-bottom: 16px; }
+    input[type=range] { height: 24px; margin: 0; }
 }

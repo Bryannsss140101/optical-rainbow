@@ -25,7 +25,7 @@ export function dibujarCurvas(ctx, curvas, banda) {
     ctx.fillRect(x0, yTop, x1 - x0, yBot - yTop);
     ctx.globalAlpha = 1;
     ctx.font = FUENTE_ROTULO; ctx.textAlign = "right"; ctx.fillStyle = c.tenue;
-    ctx.fillText("banda oscura", x1 - 8, (yTop + yBot) / 2 + 4);
+    ctx.fillText("dark band", x1 - 8, (yTop + yBot) / 2 + 4);
 
     // Ejes y marcas
     ctx.setLineDash([]); ctx.strokeStyle = c.tenue; ctx.lineWidth = 1;
@@ -45,7 +45,7 @@ export function dibujarCurvas(ctx, curvas, banda) {
     }
     simbolo(ctx, (x0 + x1) / 2, H - 8, "b/R", "", c.tenue);
     ctx.save();
-    ctx.translate(14, (y0 + y1) / 2); ctx.rotate(-Math.PI / 2);
+    ctx.translate(18, (y0 + y1) / 2); ctx.rotate(-Math.PI / 2);
     simbolo(ctx, 0, 0, "θ", "vis", c.tenue);
     ctx.restore();
 
@@ -69,7 +69,7 @@ export function dibujarCurvas(ctx, curvas, banda) {
 
     // Leyenda k = 1 / k = 2
     [[[], 1], [[7, 5], 2]].forEach(([dash, k], j) => {
-        const lx = x1 - 108 + j * 56, ly = y1 + 12;
+        const lx = x0 + 14 + j * 60, ly = y1 + 12;
         ctx.setLineDash(dash); ctx.strokeStyle = c.tinta; ctx.lineWidth = 2;
         ctx.beginPath(); ctx.moveTo(lx, ly); ctx.lineTo(lx + 20, ly); ctx.stroke();
         simbolo(ctx, lx + 38, ly + 5, "k", String(k), c.tinta);
@@ -101,7 +101,7 @@ export function dibujarPerfil(ctx, perfiles, banda) {
     ctx.fillRect(xa, y1, xb - xa, y0 - y1);
     ctx.globalAlpha = 1;
     ctx.font = FUENTE_ROTULO; ctx.textAlign = "center"; ctx.fillStyle = c.tenue;
-    ctx.fillText("banda oscura", (xa + xb) / 2, y1 + 18);
+    ctx.fillText("dark band", (xa + xb) / 2, y1 + 18);
 
     // Ejes
     ctx.setLineDash([]); ctx.strokeStyle = c.tenue; ctx.lineWidth = 1;
@@ -113,7 +113,7 @@ export function dibujarPerfil(ctx, perfiles, banda) {
     }
     simbolo(ctx, (x0 + x1) / 2, H - 8, "θ", "vis", c.tenue);
     ctx.save();
-    ctx.translate(14, (y0 + y1) / 2); ctx.rotate(-Math.PI / 2);
+    ctx.translate(18, (y0 + y1) / 2); ctx.rotate(-Math.PI / 2);
     simbolo(ctx, 0, 0, "I", "", c.tenue);
     ctx.restore();
 

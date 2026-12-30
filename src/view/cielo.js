@@ -41,11 +41,11 @@ export function dibujarCielo(ctx, arcos, banda, elev = 0) {
     // Cielo: disco interior más claro, banda oscura y los dos arcos (todo recortado sobre el horizonte)
     ctx.save();
     ctx.beginPath(); ctx.rect(0, 0, W, horizon); ctx.clip();
-    ctx.fillStyle = "rgba(120, 150, 210, 0.08)";
+    ctx.fillStyle = "rgba(255, 255, 255, 0.03)";
     ctx.fillRect(0, 0, W, horizon);
-    ctx.fillStyle = "rgba(190, 210, 255, 0.12)";
+    ctx.fillStyle = "rgba(255, 255, 255, 0.10)";
     ctx.beginPath(); ctx.arc(cx, cy, p0 * scale, 0, 2 * Math.PI); ctx.fill();
-    ctx.fillStyle = "rgba(6, 10, 22, 0.55)";
+    ctx.fillStyle = "rgba(0, 0, 0, 0.5)";
     ctx.beginPath();
     ctx.arc(cx, cy, bMax * scale, 0, 2 * Math.PI);
     ctx.moveTo(cx + bMin * scale, cy);
@@ -61,7 +61,7 @@ export function dibujarCielo(ctx, arcos, banda, elev = 0) {
     ctx.restore();
 
     // Suelo y horizonte
-    ctx.fillStyle = "#141c33";
+    ctx.fillStyle = "#1c1c1c";
     ctx.fillRect(0, horizon, W, H - horizon);
     ctx.strokeStyle = c.tenue; ctx.lineWidth = 1;
     ctx.beginPath(); ctx.moveTo(0, horizon); ctx.lineTo(W, horizon); ctx.stroke();
@@ -77,11 +77,11 @@ export function dibujarCielo(ctx, arcos, banda, elev = 0) {
     // Rótulos
     ctx.font = FUENTE_ROTULO; ctx.fillStyle = c.tenue; ctx.textAlign = "center";
     const yL = horizon + 20;
-    etiqueta(ctx, "punto antisolar", cx, yL, W);
+    if (cy < H - 4) etiqueta(ctx, "antisolar point", cx, yL, W);
     const rS = ((s0 + s1) / 2) * scale, rP = ((p0 + p1) / 2) * scale;
-    if (rS > e) etiqueta(ctx, "arco secundario", cx - Math.sqrt(rS * rS - e * e), yL, W);
-    if (rP > e) etiqueta(ctx, "arco primario", cx + Math.sqrt(rP * rP - e * e), yL, W);
+    if (rS > e) etiqueta(ctx, "secondary", cx - Math.sqrt(rS * rS - e * e), yL, W);
+    if (rP > e) etiqueta(ctx, "primary", cx + Math.sqrt(rP * rP - e * e), yL, W);
     const yBanda = cy - ((bMin + bMax) / 2) * scale;
-    if (yBanda > 14 && yBanda < horizon - 10) etiqueta(ctx, "banda oscura de Alejandro", cx, yBanda + 4, W);
-    if (e < p0 * scale - 30) etiqueta(ctx, "disco interior brillante", cx, horizon - 14, W);
+    if (yBanda > 14 && yBanda < horizon - 10) etiqueta(ctx, W < 480 ? "dark band" : "Alexander's dark band", cx, yBanda + 4, W);
+    if (e < p0 * scale - 30) etiqueta(ctx, "bright inner disk", cx, horizon - 14, W);
 }

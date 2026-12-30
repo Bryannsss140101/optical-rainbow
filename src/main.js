@@ -54,7 +54,7 @@ function renderRayo() {
 function renderDispersion() {
     const canales = COLORES.map((c) => {
         const n = nExag(c.lambda, state.g);
-        return { ...c, n, ray: traceRay(state.b, n, state.k), critico: rayoCritico(n) };
+        return { ...c, n, indice: nWater(c.lambda), ray: traceRay(state.b, n, state.k), critico: rayoCritico(n) };
     });
     dibujarColores(ctx.gota, canales, state.show);
     mostrarLeyenda(canales);

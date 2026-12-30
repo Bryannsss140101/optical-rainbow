@@ -21,12 +21,12 @@ function escena(ctx, ray, show) {
 
     // Gota: relleno con luz arriba a la izquierda y borde fino
     const g = ctx.createRadialGradient(cx - 0.4 * S, cy - 0.45 * S, 0.05 * S, cx, cy, S * ray.r);
-    g.addColorStop(0, "rgba(140, 200, 255, 0.30)");
-    g.addColorStop(1, "rgba(60, 110, 210, 0.07)");
+    g.addColorStop(0, "rgba(255, 255, 255, 0.16)");
+    g.addColorStop(1, "rgba(255, 255, 255, 0.04)");
     ctx.beginPath();
     ctx.arc(cx, cy, S * ray.r, 0, 2 * Math.PI);
     ctx.fillStyle = g; ctx.fill();
-    ctx.strokeStyle = "rgba(150, 205, 255, 0.55)"; ctx.lineWidth = 1.5; ctx.stroke();
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.45)"; ctx.lineWidth = 1.5; ctx.stroke();
 
     // Eje óptico
     ctx.setLineDash([2, 6]);
@@ -113,7 +113,12 @@ function arcoConValor(ctx, x, y, radio, a0, a1, color, base, subs, valor) {
     ctx.strokeStyle = color; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.arc(x, y, radio, a0, a1); ctx.stroke();
     const m = (a0 + a1) / 2;
-    simbolo(ctx, x + (radio + 36) * Math.cos(m), y + (radio + 36) * Math.sin(m) + 5,
+    // Si el rótulo no cabe a esa distancia (pantallas pequeñas), se coloca a la derecha del arco
+    const size = ctx.canvas.clientWidth;
+    const dentro = (v, margen) => Math.min(Math.max(v, margen), size - margen);
+    let tx = x + (radio + 36) * Math.cos(m), ty = y + (radio + 36) * Math.sin(m) + 5;
+    if (ty < 16 || ty > size - 16) tx = x + radio + 60;
+    simbolo(ctx, dentro(tx, 54), dentro(ty, 16),
         base, subs, color, ` = ${toDeg(valor).toFixed(1)}°`);
 }
 

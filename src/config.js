@@ -3,9 +3,9 @@ export const LAMBDA_ROJO = 650;     // nm; el rojo delimita la banda oscura
 export const LAMBDA_VERDE = 532;    // nm; rayo único de la Parte 1 y referencia de b*
 
 export const COLORES = [
-    { nombre: "Rojo", lambda: LAMBDA_ROJO, color: "rgb(255, 70, 70)" },
-    { nombre: "Verde", lambda: LAMBDA_VERDE, color: "rgb(70, 255, 100)" },
-    { nombre: "Azul", lambda: 450, color: "rgb(80, 120, 255)" },
+    { nombre: "Red", lambda: LAMBDA_ROJO, color: "rgb(255, 70, 70)" },
+    { nombre: "Green", lambda: LAMBDA_VERDE, color: "rgb(70, 255, 100)" },
+    { nombre: "Blue", lambda: 450, color: "rgb(80, 120, 255)" },
 ];
 
 export const ESTADO_INICIAL = {

@@ -1,36 +1,41 @@
-# Óptica del arcoíris
+# Optical Rainbow
 
-Simulación interactiva de la formación del arcoíris mediante óptica geométrica, desde la trayectoria de un rayo en una gota de agua hasta los arcos primario y secundario en el cielo.
+[![Build](https://github.com/Bryannsss140101/optical-rainbow/actions/workflows/ci.yml/badge.svg)](https://github.com/Bryannsss140101/optical-rainbow/actions/workflows/ci.yml)
 
-**Demostración:** [bryannsss140101.github.io/optical-rainbow](https://bryannsss140101.github.io/optical-rainbow/)
+Interactive simulation of how a rainbow forms, from a ray of light inside a water drop to the arcs in the sky.
 
-![Arcos primario y secundario, separados por la banda oscura de Alejandro](docs/cielo.png)
+**[Live demo](https://bryannsss140101.github.io/optical-rainbow/)**
 
-## Contenido
+<p align="center">
+  <a href="https://bryannsss140101.github.io/optical-rainbow/">
+    <img src="docs/sky.png" alt="Primary and secondary rainbow, with Alexander's dark band between them" width="640">
+  </a>
+</p>
 
-| Sección | Descripción |
+| Ray | Colors |
 | --- | --- |
-| Rayo en una gota | Refracción, reflexiones internas y ángulo de desviación |
-| Dispersión | Separación de los colores e intensidad según el ángulo de observación |
-| Arcoíris en el cielo | Arcos primario y secundario según la altura del Sol |
+| ![A ray and its angles inside the drop](docs/ray.png) | ![Red, green and blue rays separated by the drop](docs/colors.png) |
 
-| Rayo en una gota | Dispersión |
-| --- | --- |
-| ![Rayo con sus ángulos dentro de la gota](docs/rayo.png) | ![Rayos rojo, verde y azul separados por la gota](docs/dispersion.png) |
+## Model
 
-## Modelo físico
+1. A ray enters a spherical drop and bends according to Snell's law.
+2. It reflects inside the drop `k` times and leaves, turned by an angle `δ = 2(θi − θt) + k(π − 2θt)`.
+3. Rays gather where `δ` is smallest. That is where the rainbow appears: about 42° for one reflection and 50° for two.
+4. The refractive index depends on the wavelength, `n(λ) = A + B/λ²`, so each color leaves at its own angle.
 
-Cada rayo se calcula con la ley de Snell en una gota esférica. El índice de refracción del agua sigue la ecuación de Cauchy, *n*(λ) = *A* + *B*/λ². El modelo no considera interferencia, polarización ni pérdidas de Fresnel.
+Interference, polarization and Fresnel losses are not included.
 
-## Uso local
+## Run locally
 
-Requiere Node.js 22 o posterior.
+Requires Node.js 22 or later.
 
 ```bash
-npm start   # inicia un servidor local
-npm test    # ejecuta las pruebas del modelo
+git clone https://github.com/Bryannsss140101/optical-rainbow.git
+cd optical-rainbow
+npm start
+npm test
 ```
 
-## Licencia
+## License
 
-Distribuido bajo la licencia [MIT](LICENSE). © 2026 Bryan Ninamango Arroyo.
+[MIT](LICENSE)

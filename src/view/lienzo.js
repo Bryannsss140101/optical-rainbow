@@ -1,8 +1,8 @@
 // Utilidades de canvas compartidas por todas las vistas: tamaño, colores del tema, texto y líneas.
-const FONT_M = 'italic 18px "STIX Two Text", "Times New Roman", serif';
-const FONT_V = '500 15px "Hanken Grotesk", system-ui, sans-serif';
-const FONT_S = 'italic 12px "STIX Two Text", "Times New Roman", serif';
-export const FUENTE_ROTULO = '500 12px "Hanken Grotesk", system-ui, sans-serif';
+const FONT_M = 'italic 18px "Times New Roman", serif';
+const FONT_V = '14px Consolas, Inconsolata, monospace';
+const FONT_S = 'italic 12px "Times New Roman", serif';
+export const FUENTE_ROTULO = '12px Consolas, Inconsolata, monospace';
 
 // Ajusta la resolución del canvas a su tamaño en pantalla; después se dibuja en píxeles CSS
 export function ajustarCanvas(ctx) {

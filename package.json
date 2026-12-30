@@ -1,7 +1,7 @@
 {
   "name": "optical-rainbow",
   "version": "1.0.0",
-  "description": "Simulación interactiva de la óptica del arcoíris: rayos en una gota, dispersión y arcos en el cielo.",
+  "description": "Interactive simulation of how a rainbow forms, from a ray inside a water drop to the arcs in the sky.",
   "private": true,
   "type": "module",
   "license": "MIT",
